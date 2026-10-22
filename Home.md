@@ -1,0 +1,40 @@
+Welcome to the printer-configurations wiki!
+
+## bluey
+
+### klipper configuration
+
+#### Mainboard
+
+```bash
+cd ~/klipper/
+make menuconfig
+```
+
+AVR ATmega2560 Arduino + RAMPS compatible board.
+
+```bash
+make
+```
+
+```bash
+ls /dev/serial/by-id/*
+/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0
+```
+
+```bash
+sudo service klipper stop
+make flash FLASH_DEVICE=/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0
+sudo service klipper start
+```
+
+#### Canbus for MKR
+
+It is also necessary to configure the host operating system to use the adapter. This is typically done by creating a new file named /etc/network/interfaces.d/can0 with the following contents:
+
+```bash
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 128
+```
