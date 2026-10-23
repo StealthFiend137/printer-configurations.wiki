@@ -2,6 +2,42 @@ Welcome to the printer-configurations wiki!
 
 ## bluey
 
+### Hardware
+
+Limited to communication and control hardware (excludes power distribution and actual motors etc.).
+
+- __Raspberry Pi Zero 2 W__
+   - Klipper Host.
+- __Waveshare RS485 Can Hat__
+   - Connected to _Raspberry Pi Zero 2 W_ via GPIO.
+- __Anycubic TriGorilla (2016)__
+   - Connected to _Raspberry Pi Zero 2 W_ via USB.
+   - A Motor
+   - B Motor
+   - C Motor
+   - Heated Bed Controller
+   - Heated Bed thermister
+- __MKS THR 42__
+   - Connected to _Waveshare RS485 CAN Hat_ via CANBUS.
+   - Extruder motor.
+   - Hot end Thermister.
+   - Hot end fan.
+   - Part cooling fan.
+   - Z probe.
+   - A Endstop.
+   - B Enstop.
+   - C Endstop.
+
+| | |
+| - | - |
+| Raspbery Pi Zero 2 W | a  b
+c
+ |
+
+
+https://www.waveshare.com/wiki/RS485_CAN_HAT
+
+
 ### klipper configuration
 
 #### Mainboard
