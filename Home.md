@@ -83,6 +83,7 @@ sudo nano /etc/systemd/system/can0.service
 ```
 
 ```
+
 [Unit]
 Description=Configure CAN interface can0
 After=systemd-udev-settle.service
@@ -91,11 +92,13 @@ Wants=systemd-udev-settle.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/ip link set can0 down
 ExecStart=/usr/sbin/ip link set can0 type can bitrate 250000
 ExecStartPost=/usr/sbin/ip link set can0 up
 
 [Install]
 WantedBy=multi-user.target
+
 ```
 
 
