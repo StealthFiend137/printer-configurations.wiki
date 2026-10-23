@@ -8,7 +8,7 @@ Limited to communication and control hardware (excludes power distribution and a
 
 - __Raspberry Pi Zero 2 W__
    - Klipper Host.
-- __Waveshare RS485 Can Hat__
+- __Waveshare RS485 Can Hat__ https://www.waveshare.com/wiki/RS485_CAN_HAT
    - Connected to _Raspberry Pi Zero 2 W_ via GPIO.
 - __Anycubic TriGorilla (2016)__
    - Connected to _Raspberry Pi Zero 2 W_ via USB.
@@ -27,16 +27,6 @@ Limited to communication and control hardware (excludes power distribution and a
    - A Endstop.
    - B Enstop.
    - C Endstop.
-
-| | |
-| - | - |
-| Raspbery Pi Zero 2 W | a  b
-c
- |
-
-
-https://www.waveshare.com/wiki/RS485_CAN_HAT
-
 
 ### klipper configuration
 
@@ -68,13 +58,45 @@ make flash FLASH_DEVICE=/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Br
 sudo service klipper start
 ```
 
-#### Canbus for MKR
+#### RS485 Usage
 
-It is also necessary to configure the host operating system to use the adapter. This is typically done by creating a new file named /etc/network/interfaces.d/can0 with the following contents:
+__This is specifically for the 12MHz waveshare RS485 CAN Hat.__ There is also an 8MHz variant to be aware of.
+
+##### Preparation
 
 ```bash
-allow-hotplug can0
-iface can0 can static
-    bitrate 1000000
-    up ip link set $IFACE txqueuelen 128
+sudo nano /boot/firmware/config.txt
 ```
+
+Add the following content at the file:
+
+```
+dtparam=spi=on
+dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
+```
+
+After saving and exiting, restart the Raspberry Pi:
+
+```bash
+sudo reboot
+```
+
+After rebooting, run the command to see if the initialization was successful:
+
+```bash
+
+dmesg | grep -i '\(can\|spi\)'
+[   11.488072] CAN device driver interface
+[   11.549658] mcp251x spi0.0 can0: MCP2515 successfully initialized.
+```
+
+
+##### Enable UART Interface
+
+Open the Raspberry Pi terminal and enter the following command to enter the configuration interface
+
+```bash
+sudo raspi-config
+```
+
+Select Interfacing Options -> Serial, disable shell access, and enable the hardware serial port
