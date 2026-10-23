@@ -30,6 +30,8 @@ Limited to communication and control hardware (excludes power distribution and a
 
 ### klipper configuration
 
+This has worked with debian Trixie.
+
 #### Mainboard
 
 This is the easy one!
@@ -70,10 +72,21 @@ sudo nano /boot/firmware/config.txt
 
 Add the following content at the file:
 
-```
+```bash
 dtparam=spi=on
 dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=25,spimaxfrequency=2000000
 ```
+
+install can-utils:
+
+```bash
+sudo apt update
+sudo apt install can-utils
+```
+
+
+## Ignore after this.
+
 
 After saving and exiting, restart the Raspberry Pi:
 
@@ -90,8 +103,20 @@ dmesg | grep -i '\(can\|spi\)'
 [   11.549658] mcp251x spi0.0 can0: MCP2515 successfully initialized.
 ```
 
+```bash
+bluey-user@bluey:~ $ ifconfig
+can0: flags=193<UP,RUNNING,NOARP>  mtu 16
+        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 128  (UNSPEC)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+...
+```
 
 ##### Enable UART Interface
+
+_this step may not be necessary, see if above is working before doing._
 
 Open the Raspberry Pi terminal and enter the following command to enter the configuration interface
 
