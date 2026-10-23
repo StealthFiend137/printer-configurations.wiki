@@ -6,16 +6,20 @@ Welcome to the printer-configurations wiki!
 
 #### Mainboard
 
+This is the easy one!
+
 ```bash
 cd ~/klipper/
 make menuconfig
 ```
 
-AVR ATmega2560 Arduino + RAMPS compatible board.
+Select AVR ATmega2560 Arduino + RAMPS compatible board.
 
 ```bash
 make
 ```
+
+Now it's made, find out which serial over usb we're using with `ls /dev/serial/by-id/*`
 
 ```bash
 ls /dev/serial/by-id/*
